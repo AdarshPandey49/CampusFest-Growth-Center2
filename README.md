@@ -1,4 +1,25 @@
 # CampusFest Growth Center: RISA Labs Growth APM Assignment
+# CampusFest Growth Center — Live Demo
+
+**Live Product:** https://campusfest-growth-center2.onrender.com
+
+**Challenge:** A — Attendee Growth
+
+**City:** Bengaluru
+
+**AI Model:** Gemini 3.5 Flash Lite (server-side integration)
+
+The application has been deployed successfully on Render and tested in an incognito browser without requiring the reviewer to provide an API key.
+
+**Verified functionality:**
+- Interactive growth analytics and historical funnel analysis
+- Campaign performance diagnosis and budget recommendations
+- Data-grounded AI responses and follow-up questions
+- User-confirmed AI task creation
+- Persistent browser-based task management
+- Missing-data and uncertainty handling
+
+**Reviewer note:** The application uses Render's free hosting tier. The initial load may be slow after inactivity. AI availability depends on Gemini service availability and API quota.
 
 **Author:** Adarsh Kumar Pandey (B.Tech Chemical, Part 4, IIT (BHU) Varanasi)
 **Challenge chosen:** **A: Attendee Growth.** Maximise the number of people who actually attend.
