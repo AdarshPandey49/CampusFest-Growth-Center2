@@ -17,7 +17,14 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
     def do_POST(self):
         if urlsplit(self.path).path != '/api/gemini': return self.send_json(404, {'error':'Not found'})
-        if self.headers.get('Origin') and self.headers['Origin'] not in (f'http://127.0.0.1:{PORT}',f'http://localhost:{PORT}'): return self.send_json(403, {'error':'Local origin required'})
+        origin = self.headers.get('Origin')
+        allowed = (
+            f'http://127.0.0.1:{PORT}',
+            f'http://localhost:{PORT}',
+            os.environ.get('RENDER_EXTERNAL_URL', '')
+        )
+        if origin and origin not in allowed:
+            return self.send_json(403, {'error': 'Origin not allowed'})
         if not KEY: return self.send_json(503, {'error':'Set GEMINI_API_KEY and restart server'})
         try:
             n = int(self.headers.get('Content-Length','0'))
@@ -33,4 +40,4 @@ class Handler(SimpleHTTPRequestHandler):
         except (OSError, ValueError): return self.send_json(502, {'error':'Could not reach Gemini; check network and try again'})
 if __name__ == '__main__':
     print(f'Growth Center: http://127.0.0.1:{PORT}/ | Gemini configured: {bool(KEY)} | model: {MODEL}',flush=True)
-    ThreadingHTTPServer(('127.0.0.1',PORT),Handler).serve_forever()
+    ThreadingHTTPServer(('0.0.0.0',PORT),Handler).serve_forever()
